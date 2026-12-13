@@ -1,0 +1,3 @@
+{
+  "systemMessage": "Traceway Guard is on. If Traceway cannot be reached, or you are signed out, your work is not blocked: commands still run, but Traceway has not checked them. Type /mcp to see the connection and sign in again."
+}

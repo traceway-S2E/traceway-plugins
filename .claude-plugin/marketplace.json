@@ -1,0 +1,22 @@
+{
+  "name": "traceway",
+  "owner": {
+    "name": "Traceway",
+    "url": "https://traceway.com"
+  },
+  "description": "Traceway's official plugin: the connector, its skills, and hooks that warn. The add-on switches blocking on.",
+  "plugins": [
+    {
+      "name": "traceway",
+      "source": "./claude-code-plugin",
+      "description": "Traceway is the system of record for how your organisation decides: every decision captured, governed, and traceable from strategy to delivery.",
+      "version": "1.5.0"
+    },
+    {
+      "name": "traceway-guard",
+      "source": "./claude-code-guard-plugin",
+      "description": "Switches blocking on for the Traceway plugin: Claude is stopped before it signs for a person, force-pushes, changes production, works where no signed decision allows, or closes a ticket without its proof.",
+      "version": "1.5.0"
+    }
+  ]
+}

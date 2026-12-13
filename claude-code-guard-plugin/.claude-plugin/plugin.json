@@ -1,0 +1,19 @@
+{
+  "name": "traceway-guard",
+  "version": "1.5.0",
+  "description": "Switches blocking on for the Traceway plugin: Claude is stopped before it signs for a person, force-pushes, changes production, works where no signed decision allows, or closes a ticket without its proof.",
+  "author": {
+    "name": "Traceway",
+    "url": "https://traceway.com"
+  },
+  "homepage": "https://traceway.com",
+  "license": "Proprietary",
+  "keywords": [
+    "guardrails",
+    "governance",
+    "hooks"
+  ],
+  "dependencies": [
+    "traceway"
+  ]
+}
