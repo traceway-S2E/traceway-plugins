@@ -1,5 +1,9 @@
 # Traceway
 
+Traceway for Agents turns your team’s decisions into guardrails for AI coding assistants. Traceway connects strategy to execution by recording what was decided, why and who approved it.
+
+The Claude package includes the connector, eight skills and supported hooks for Claude Code and Cowork. A normal Claude chat does not run these checks. Checks can warn or stop covered actions only when the relevant permission or company policy is enabled. They do not cover every action; if Traceway cannot answer, work can continue.
+
 Traceway is the system of record for how your organisation decides: every decision captured, governed, and traceable from strategy to delivery.
 
 This plugin connects Claude to your Traceway workspace, so it can find what was agreed, check a decision is still current before building from it, see which decisions have no work behind them, and draft work or a decision for a person to confirm. You need a Traceway account. Signing and approving happen only in Traceway.
@@ -24,13 +28,17 @@ One command, `cat`, which prints `hooks/helper-limits.json` from this plugin whe
 
 | When | What is asked |
 |---|---|
+| When a person sends a message | An opaque session and prompt reference starts the current work check. The message itself is not sent by the hook. |
+| Before Claude runs a command, edits a file, or uses a connected tool whose name does not say it reads (except Traceway's own read/draft tools) | Signed coverage for the current work is checked. Only the tool name and opaque session/prompt reference are sent by this check. |
 | Before Claude runs a command from one of these programs: `git`, `gh`, `glab`, `vercel`, `kubectl`, `helm`, `terraform`, `aws`, `gcloud`, `az`, `npm`, `npx`, `pnpm`, `yarn` | The command is checked against the rules below. |
 | Before Claude writes a file named as an audit or inventory, or changes `.traceway/guard.json` | The file's path is checked. |
 | Before Claude calls a connected tool, from any server, whose name says it signs, approves or decides | The tool's name is checked. |
 | Before Claude calls a connected tool whose name says it changes a ticket, deploys or migrates, or creates a company, environment, workspace or account | The tool's name, and which ticket, status and environment it names. No title, text or other argument is sent. |
 | Before Claude starts a helper agent | The helper's type is checked. |
 
-Nothing else is sent or delayed, with one exception: Claude Code cannot split some commands, such as a loop, and checks those whatever they run.
+The coverage check uses your existing signed-in connection, with no separate check key. With approved Stop, a change is refused until the agent has checked the current work and a still-current signed decision covers it. The agent can still read and send a whole decision draft for a person to sign. Warn explains the gap and permits the action; Off skips this check. Your personal proposing choices still apply.
+
+For the command guardrails below, nothing else is sent or delayed, with one exception: Claude Code cannot split some commands, such as a loop, and checks those whatever they run.
 
 ### What is checked
 
@@ -49,9 +57,15 @@ Nothing else is sent or delayed, with one exception: Claude Code cannot split so
 | **H7** Scripts and tests target staging | A script or test run through a package runner whose command names production. |
 | **K3** Guardrail settings are administrator-owned; an agent can never remove or loosen them; changing one is itself a decision with an approver | An edit to the guard's own settings. A command that removes Traceway's hook settings or plugin, and edits to hook settings and workflows, are not seen. |
 
-**This plugin warns. It stops nothing.** When a rule is met, you and Claude see which one and what to do instead, and the action goes ahead. When Traceway cannot be reached, or you are signed out, everything goes ahead unchecked.
+### What it stops
 
-**To have actions blocked**, install the add-on, `traceway-guard`. Its own README lists what it stops. It sends nothing this plugin does not.
+**When you sign in, Traceway's approval page asks to:** "Stop your coding assistant before it signs for someone, force-pushes or hard-resets, changes production, works outside approved environments, or closes a ticket without its proof." Approving that is how you ask for it. From then on Claude is refused when one of these rules is met, and told which rule and what to do instead: A2, D3, D4, F1, F2, F4, F5, H7. Every other rule warns, and the action goes ahead.
+
+Your workspace admin can instead explicitly enable company Stop, Warn or Off. That policy applies to connected members in this workspace, including members who never personally approved stopping, and members cannot lower its mode. Use the company install link: its sign-in does not ask for a personal stopping grant. It grants no authority outside the admin-approved workspace. Without company activation, an older connection only warns until you sign in again and approve.
+
+**Company deployment:** your Claude admin must make the Traceway plugin Required. Auto-connect is not proof the coding plugin is signed in. Your admin can see observed stopping checks in the existing connections list; no observation proves every device is covered. Ask your workspace admin to change the company mode. An unmanaged local plugin can still be removed, so company policy alone cannot guarantee device installation.
+
+**When Traceway cannot be reached, or you are signed out, your work is not blocked.** Everything goes ahead unchecked. Only a refusal Traceway's server gives can stop an action. When Claude Code starts, it waits a few seconds for Traceway to connect, so the first action is checked too. If connecting takes longer, actions go ahead unchecked until it has.
 
 **What it cannot see.** Commands are read as written, so a script that does something else inside is not seen, and neither is a command passed to another shell, such as `sh -c`, or a deploy tool that is not listed above.
 

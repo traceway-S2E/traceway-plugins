@@ -4,19 +4,13 @@
     "name": "Traceway",
     "url": "https://traceway.com"
   },
-  "description": "Traceway's official plugin: the connector, its skills, and hooks that warn. The add-on switches blocking on.",
+  "description": "Traceway for Agents turns your team’s decisions into guardrails for AI coding assistants. Traceway connects strategy to execution by recording what was decided, why and who approved it.\n\nThe Claude package includes the connector, eight skills and supported hooks for Claude Code and Cowork. A normal Claude chat does not run these checks. Checks can warn or stop covered actions only when the relevant permission or company policy is enabled. They do not cover every action; if Traceway cannot answer, work can continue.",
   "plugins": [
     {
       "name": "traceway",
       "source": "./claude-code-plugin",
-      "description": "Traceway is the system of record for how your organisation decides: every decision captured, governed, and traceable from strategy to delivery.",
-      "version": "1.5.0"
-    },
-    {
-      "name": "traceway-guard",
-      "source": "./claude-code-guard-plugin",
-      "description": "Switches blocking on for the Traceway plugin: Claude is stopped before it signs for a person, force-pushes, changes production, works where no signed decision allows, or closes a ticket without its proof.",
-      "version": "1.5.0"
+      "description": "Traceway for Agents turns your team’s decisions into guardrails for AI coding assistants. Traceway connects strategy to execution by recording what was decided, why and who approved it.\n\nThe Claude package includes the connector, eight skills and supported hooks for Claude Code and Cowork. A normal Claude chat does not run these checks. Checks can warn or stop covered actions only when the relevant permission or company policy is enabled. They do not cover every action; if Traceway cannot answer, work can continue.",
+      "version": "1.6.4"
     }
   ]
 }

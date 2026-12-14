@@ -2,7 +2,8 @@
   "mcpServers": {
     "traceway": {
       "type": "http",
-      "url": "https://app.traceway.com/api/mcp?hooks=1"
+      "url": "https://app.traceway.com/api/mcp?hooks=1",
+      "alwaysLoad": true
     }
   }
 }

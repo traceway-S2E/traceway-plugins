@@ -1,7 +1,59 @@
 {
-  "description": "Traceway: asks the Traceway connector before an action its guardrails cover, and warns. It stops nothing. Tells a helper its limits from a file in this plugin.",
+  "description": "Traceway: asks the Traceway connector before an action its guardrails cover. Traceway warns, and refuses covered actions only with personal approval or explicit workspace admin approval. When it does not answer, the action goes ahead. Tells a helper its limits from a file in this plugin.",
   "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "mcp_tool",
+            "server": "plugin:traceway:traceway",
+            "tool": "traceway_check_action",
+            "timeout": 10,
+            "input": {
+              "tool": "UserPromptSubmit",
+              "phase": "message",
+              "session_ref": "${session_id}:${prompt_id}"
+            },
+            "statusMessage": "Checking signed decision coverage"
+          }
+        ]
+      }
+    ],
     "PreToolUse": [
+      {
+        "matcher": "Bash|Write|Edit|MultiEdit|apply_patch",
+        "hooks": [
+          {
+            "type": "mcp_tool",
+            "server": "plugin:traceway:traceway",
+            "tool": "traceway_check_action",
+            "timeout": 10,
+            "input": {
+              "tool": "${tool_name}",
+              "phase": "before_change",
+              "session_ref": "${session_id}:${prompt_id}"
+            },
+            "statusMessage": "Checking signed decision coverage"
+          }
+        ]
+      },
+      {
+        "matcher": "^mcp__(?!.*__traceway_)(?!.*__(get|list|search|read|find|fetch|view|lookup)([_A-Z]|$)).*",
+        "hooks": [
+          {
+            "type": "mcp_tool",
+            "server": "plugin:traceway:traceway",
+            "tool": "traceway_check_action",
+            "timeout": 10,
+            "input": {
+              "tool": "${tool_name}",
+              "phase": "before_change",
+              "session_ref": "${session_id}:${prompt_id}"
+            },
+            "statusMessage": "Checking signed decision coverage"
+          }
+        ]
+      },
       {
         "matcher": "Bash",
         "hooks": [
