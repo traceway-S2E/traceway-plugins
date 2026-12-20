@@ -4,13 +4,13 @@
     "name": "Traceway",
     "url": "https://traceway.com"
   },
-  "description": "Traceway for Agents turns your team’s decisions into guardrails for AI coding assistants. Traceway connects strategy to execution by recording what was decided, why and who approved it.\n\nThe Claude package includes the connector, eight skills and supported hooks for Claude Code and Cowork. A normal Claude chat does not run these checks. Checks can warn or stop covered actions only when the relevant permission or company policy is enabled. They do not cover every action; if Traceway cannot answer, work can continue.",
+  "description": "Traceway for Agents puts guardrails on AI coding assistants: it checks their work against the decisions your team has signed. It also finds what was agreed, who signed it, and which signed decisions have no work behind them.\n\nYour team records and signs its decisions in Traceway. Ask your assistant whether a signed decision covers the work, whether the decision you are building from is still current, or what is waiting on you. When nothing covers the work, it can draft a decision for a person to confirm in Traceway.\n\nThe Claude package includes the connector, eight skills and supported hooks for Claude Code and Cowork. A normal Claude chat does not run these checks. Checks can warn or stop covered actions only when the relevant permission or company policy is enabled. They do not cover every action; if Traceway cannot answer, work can continue.",
   "plugins": [
     {
       "name": "traceway",
       "source": "./claude-code-plugin",
-      "description": "Traceway for Agents turns your team’s decisions into guardrails for AI coding assistants. Traceway connects strategy to execution by recording what was decided, why and who approved it.\n\nThe Claude package includes the connector, eight skills and supported hooks for Claude Code and Cowork. A normal Claude chat does not run these checks. Checks can warn or stop covered actions only when the relevant permission or company policy is enabled. They do not cover every action; if Traceway cannot answer, work can continue.",
-      "version": "1.6.4"
+      "description": "Traceway for Agents puts guardrails on AI coding assistants: it checks their work against the decisions your team has signed. It also finds what was agreed, who signed it, and which signed decisions have no work behind them.\n\nYour team records and signs its decisions in Traceway. Ask your assistant whether a signed decision covers the work, whether the decision you are building from is still current, or what is waiting on you. When nothing covers the work, it can draft a decision for a person to confirm in Traceway.\n\nThe Claude package includes the connector, eight skills and supported hooks for Claude Code and Cowork. A normal Claude chat does not run these checks. Checks can warn or stop covered actions only when the relevant permission or company policy is enabled. They do not cover every action; if Traceway cannot answer, work can continue.",
+      "version": "1.6.9"
     }
   ]
 }

@@ -39,4 +39,4 @@ Quote a constraint only when you have its exact words in front of you, from the 
 ## If it goes wrong
 
 - **The brief changed while you worked.** Read it again, say what you had already done, and check that work still fits.
-- **You were refused.** Say who can grant access. Do not retry, and do not work from a copy somebody pasted without saying that is what you did.
+- **You were refused.** Say why, and that the person should ask for access in Traceway. Do not retry, and do not work from a copy somebody pasted without saying that is what you did.
