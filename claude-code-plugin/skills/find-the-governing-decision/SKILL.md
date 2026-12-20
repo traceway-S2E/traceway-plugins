@@ -24,15 +24,15 @@ Before answering "what did we agree about…", and before acting on or recommend
 - The decision's address, title, status and version, who signed it and when, and its link.
 - If it was superseded, the address of the one that replaced it.
 - How many decisions were searched. This is what makes "nothing was found" worth something.
-- How many restricted decisions also matched, and who can grant access. Never guess what they say.
+- How many restricted decisions also matched, and that the person should ask for access in Traceway, which does not say who holds it. Never guess what they say.
 
-Traceway returns addresses, not wording. Send the person to the link to read what was decided. Do not fill in the wording from memory or from the title.
+Traceway returns addresses, and, only where a workspace admin allows it, the lines that must hold. Those lines are for this task: read them, cite the address, and do not copy them into files, commits or messages. For anything else, send the person to the link to read what was decided. Do not fill in the wording from memory or from the title.
 
 ## Example
 
 Asked "can we use a second cloud provider?", a good answer reads:
 
-> One signed decision governs this: D-204, "One primary cloud provider", v3, signed by Priya N. on 4 March. I searched 61 decisions. Its wording is in Traceway: <link>. One restricted decision also matched; Sam O. can grant access.
+> One signed decision governs this: D-204, "One primary cloud provider", v3, signed by Priya N. on 4 March. I searched 61 decisions. Its wording is in Traceway: <link>. One restricted decision also matched; ask for access in Traceway to see it.
 
 ## If it goes wrong
 

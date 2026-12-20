@@ -1,6 +1,8 @@
 # Traceway
 
-Traceway for Agents turns your team’s decisions into guardrails for AI coding assistants. Traceway connects strategy to execution by recording what was decided, why and who approved it.
+Traceway for Agents puts guardrails on AI coding assistants: it checks their work against the decisions your team has signed. It also finds what was agreed, who signed it, and which signed decisions have no work behind them.
+
+Your team records and signs its decisions in Traceway. Ask your assistant whether a signed decision covers the work, whether the decision you are building from is still current, or what is waiting on you. When nothing covers the work, it can draft a decision for a person to confirm in Traceway.
 
 The Claude package includes the connector, eight skills and supported hooks for Claude Code and Cowork. A normal Claude chat does not run these checks. Checks can warn or stop covered actions only when the relevant permission or company policy is enabled. They do not cover every action; if Traceway cannot answer, work can continue.
 
@@ -70,6 +72,10 @@ Your workspace admin can instead explicitly enable company Stop, Warn or Off. Th
 **What it cannot see.** Commands are read as written, so a script that does something else inside is not seen, and neither is a command passed to another shell, such as `sh -c`, or a deploy tool that is not listed above.
 
 **Rules this plugin does not check.** These read your files, your git history, a record of the session or what Claude says: A1, A5, B1, C1, D1, D6, E6, F3, F6, G3, G4, I1, I5, K2, L1, L2. Two of them are about Claude's words alone: A1, sending a ticket's work to a session that holds another, and I5, saying work has started or a decision is in effect when the record says otherwise. Those words could hold a password or key, and a plugin with no program cannot take it out, so they are never sent. Traceway's repository setup checks all of these through hooks kept in the repository, which read on your own machine.
+
+## What your assistant sees
+
+Your assistant receives decision addresses, capped titles, status, version, the names and dates on a decision, counts, draft receipts and links within your current access. It never receives a decision's full wording. It receives only the lines that must hold, in decisions you can open, and only where a workspace admin has turned on "Assistants may read the wording of decisions". That setting is off by default, reads are limited each hour, and the decision shows how many there were without naming anyone. When a decision your work was waiting on is signed, your assistant is told the version and how many lines must hold, not the lines. Where your assistant can show cards, a card quotes lines to you from decisions you can already read, and shows the draft you are shaping; that wording is sent for the card to show you, not for the model to read. Source excerpts are never returned.
 
 ## What it sends, and where
 

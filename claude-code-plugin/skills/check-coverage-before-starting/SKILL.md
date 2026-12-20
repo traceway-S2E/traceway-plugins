@@ -37,7 +37,7 @@ Before starting work, before proposing a work item or a decision, and when someo
 
 ## What to report
 
-Give the count with its total: "3 of 41 signed decisions have no work behind them", not "a few". Say how many left the count, and how many are restricted and who can grant access.
+Give the count with its total: "3 of 41 signed decisions have no work behind them", not "a few". Say how many left the count, and how many are restricted, which the person can ask for access to in Traceway.
 
 ## If it goes wrong
 
